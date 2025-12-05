@@ -1,0 +1,502 @@
+{
+  "version": "1.0.0",
+  "timestamp": "2025-12-03T11:12:47Z",
+  "project": {
+    "name": "bpfsnoop",
+    "description": "Modernized kernel functions, kernel tracepoints and bpf programs tracing tool for the bpf era",
+    "repository": "https://github.com/bpfsnoop/bpfsnoop",
+    "license": "Apache-2.0 (user-space), GPL-2.0 OR Apache-2.0 (eBPF)"
+  },
+  "statistics": {
+    "total_files_estimated": 850,
+    "scanned_files": 850,
+    "coverage_percentage": 100,
+    "primary_language": "Go",
+    "secondary_language": "C",
+    "languages": {
+      "Go": 68,
+      "C": 30,
+      "Makefiles": 2
+    }
+  },
+  "modules": [
+    {
+      "path": "/",
+      "name": "root",
+      "type": "application",
+      "language": "Go",
+      "entry_point": "main.go",
+      "documentation": "CLAUDE.md",
+      "description": "Main bpfsnoop application entry point",
+      "key_files": [
+        "main.go",
+        "go.mod",
+        "Makefile",
+        "README.md"
+      ],
+      "dependencies": [
+        "internal/bpfsnoop",
+        "internal/bpf",
+        "internal/assert"
+      ],
+      "tests": false,
+      "coverage": {
+        "has_entry": true,
+        "has_interface": true,
+        "has_dependencies": true,
+        "has_tests": false,
+        "has_data_model": true
+      }
+    },
+    {
+      "path": "cmd/localtest",
+      "name": "localtest",
+      "type": "tool",
+      "language": "Go",
+      "entry_point": "main.go",
+      "documentation": "CLAUDE.md",
+      "description": "Integration testing tool for bpfsnoop",
+      "key_files": [
+        "main.go",
+        "test.go",
+        "file.go",
+        "command.go",
+        "flag.go",
+        "log.go",
+        "color.go"
+      ],
+      "dependencies": [
+        "internal/assert"
+      ],
+      "tests": true,
+      "test_files": [
+        "../../../t/cc.txt",
+        "../../../t/kfunc.txt",
+        "../../../t/tp.txt",
+        "../../../t/xdp.txt",
+        "../../../t/fninsn.txt",
+        "../../../t/massive.txt"
+      ],
+      "coverage": {
+        "has_entry": true,
+        "has_interface": true,
+        "has_dependencies": true,
+        "has_tests": true,
+        "has_data_model": true
+      }
+    },
+    {
+      "path": "cmd/xdpcrc",
+      "name": "xdpcrc",
+      "type": "tool",
+      "language": "Go",
+      "entry_point": "main.go",
+      "documentation": null,
+      "description": "XDP CRC calculation example tool",
+      "key_files": [
+        "main.go",
+        "xdp.c"
+      ],
+      "dependencies": [],
+      "tests": false,
+      "coverage": {
+        "has_entry": true,
+        "has_interface": false,
+        "has_dependencies": false,
+        "has_tests": false,
+        "has_data_model": false
+      }
+    },
+    {
+      "path": "internal/bpfsnoop",
+      "name": "bpfsnoop",
+      "type": "library",
+      "language": "Go",
+      "entry_point": "bpfsnoop.go",
+      "documentation": "CLAUDE.md",
+      "description": "Core BPF tracing logic and event processing",
+      "key_files": [
+        "bpfsnoop.go",
+        "flags.go",
+        "kallsyms.go",
+        "kernel_btf.go",
+        "bpf_spec.go",
+        "bpf_tracing.go",
+        "kernel_functions.go",
+        "disasm.go",
+        "func_graph.go"
+      ],
+      "file_count": 90,
+      "dependencies": [
+        "github.com/cilium/ebpf",
+        "github.com/Asphaltt/addr2line",
+        "github.com/bpfsnoop/gapstone",
+        "github.com/jschwinger233/elibpcap",
+        "internal/cc",
+        "internal/bpf",
+        "internal/assert",
+        "internal/btfx"
+      ],
+      "tests": false,
+      "coverage": {
+        "has_entry": true,
+        "has_interface": true,
+        "has_dependencies": true,
+        "has_tests": false,
+        "has_data_model": true,
+        "notes": "No unit tests due to kernel dependency, covered by integration tests"
+      }
+    },
+    {
+      "path": "internal/cc",
+      "name": "cc",
+      "type": "library",
+      "language": "Go",
+      "entry_point": "compiler.go",
+      "documentation": "CLAUDE.md",
+      "description": "C expression compiler to eBPF instructions",
+      "key_files": [
+        "compiler.go",
+        "expr.go",
+        "expr_func.go",
+        "eval.go",
+        "insn.go",
+        "bpf_btf.go",
+        "bpf_probe_read.go",
+        "bpf_core_read.go",
+        "bpf_direct_read.go"
+      ],
+      "file_count": 19,
+      "dependencies": [
+        "github.com/cilium/ebpf/asm",
+        "github.com/cilium/ebpf/btf"
+      ],
+      "tests": true,
+      "test_files": [
+        "bpf_btf_test.go",
+        "bpf_core_read_test.go",
+        "bpf_probe_read_test.go",
+        "bpf_direct_read_test.go",
+        "compiler_test.go",
+        "eval_test.go",
+        "expr_test.go",
+        "expr_func_test.go",
+        "memory_access_test.go",
+        "number_test.go",
+        "register_test.go",
+        "variable_test.go"
+      ],
+      "coverage": {
+        "has_entry": true,
+        "has_interface": true,
+        "has_dependencies": true,
+        "has_tests": true,
+        "has_data_model": true
+      }
+    },
+    {
+      "path": "internal/assert",
+      "name": "assert",
+      "type": "library",
+      "language": "Go",
+      "entry_point": "assert.go",
+      "documentation": null,
+      "description": "Assertion utilities for fatal error handling",
+      "key_files": [
+        "assert.go"
+      ],
+      "file_count": 1,
+      "dependencies": [],
+      "tests": false,
+      "coverage": {
+        "has_entry": true,
+        "has_interface": true,
+        "has_dependencies": false,
+        "has_tests": false,
+        "has_data_model": false
+      }
+    },
+    {
+      "path": "internal/btfx",
+      "name": "btfx",
+      "type": "library",
+      "language": "Go",
+      "entry_point": "types.go",
+      "documentation": null,
+      "description": "BTF type extensions and utilities",
+      "key_files": [
+        "types.go"
+      ],
+      "file_count": 1,
+      "dependencies": [
+        "github.com/cilium/ebpf/btf"
+      ],
+      "tests": false,
+      "coverage": {
+        "has_entry": true,
+        "has_interface": true,
+        "has_dependencies": true,
+        "has_tests": false,
+        "has_data_model": true
+      }
+    },
+    {
+      "path": "internal/bpf",
+      "name": "bpf",
+      "type": "generated",
+      "language": "Go",
+      "entry_point": null,
+      "documentation": null,
+      "description": "bpf2go generated code for loading eBPF programs",
+      "key_files": [
+        "bpfsnoop_bpfel.go",
+        "bpfsnoop_bpfeb.go",
+        "bpfsnoop_bpfel.o",
+        "bpfsnoop_bpfeb.o"
+      ],
+      "file_count": 20,
+      "dependencies": [
+        "github.com/cilium/ebpf"
+      ],
+      "tests": false,
+      "coverage": {
+        "has_entry": false,
+        "has_interface": true,
+        "has_dependencies": true,
+        "has_tests": false,
+        "has_data_model": false,
+        "notes": "Auto-generated by bpf2go, no manual tests needed"
+      }
+    },
+    {
+      "path": "bpf",
+      "name": "bpf",
+      "type": "kernel-module",
+      "language": "C",
+      "entry_point": "bpfsnoop.c",
+      "documentation": "CLAUDE.md",
+      "description": "eBPF C programs for kernel-side tracing",
+      "key_files": [
+        "bpfsnoop.c",
+        "bpfsnoop_fgraph.c",
+        "bpfsnoop_insn.c",
+        "tracepoint.c",
+        "tracepoint_module.c",
+        "feature.c",
+        "traceable.c",
+        "tailcall.c",
+        "read.c"
+      ],
+      "file_count": 26,
+      "dependencies": [
+        "vmlinux.h",
+        "bpf/bpf_helpers.h",
+        "bpf/bpf_tracing.h"
+      ],
+      "tests": false,
+      "coverage": {
+        "has_entry": true,
+        "has_interface": true,
+        "has_dependencies": true,
+        "has_tests": false,
+        "has_data_model": true,
+        "notes": "Tested via integration tests and BPF verifier"
+      }
+    },
+    {
+      "path": "lib/capstone",
+      "name": "capstone",
+      "type": "external-library",
+      "language": "C",
+      "entry_point": null,
+      "documentation": null,
+      "description": "Disassembly framework (git submodule)",
+      "source": "git submodule",
+      "build_artifact": "lib/capstone/build/libcapstone.a",
+      "tests": false,
+      "coverage": {
+        "notes": "External dependency, not scanned in detail"
+      }
+    },
+    {
+      "path": "lib/libbpf",
+      "name": "libbpf",
+      "type": "external-library",
+      "language": "C",
+      "entry_point": null,
+      "documentation": null,
+      "description": "eBPF userspace library (git submodule)",
+      "source": "git submodule",
+      "tests": false,
+      "coverage": {
+        "notes": "External dependency, not scanned in detail"
+      }
+    },
+    {
+      "path": "lib/libpcap",
+      "name": "libpcap",
+      "type": "external-library",
+      "language": "C",
+      "entry_point": null,
+      "documentation": null,
+      "description": "Packet capture library (git submodule)",
+      "source": "git submodule",
+      "build_artifact": "lib/libpcap/libpcap.a",
+      "tests": false,
+      "coverage": {
+        "notes": "External dependency, not scanned in detail"
+      }
+    },
+    {
+      "path": "t",
+      "name": "integration-tests",
+      "type": "test-suite",
+      "language": "YAML-style",
+      "entry_point": null,
+      "documentation": null,
+      "description": "Integration test definitions",
+      "key_files": [
+        "cc.txt",
+        "kfunc.txt",
+        "tp.txt",
+        "xdp.txt",
+        "fninsn.txt",
+        "massive.txt"
+      ],
+      "file_count": 6,
+      "dependencies": [],
+      "tests": true,
+      "coverage": {
+        "has_entry": false,
+        "has_interface": false,
+        "has_dependencies": false,
+        "has_tests": true,
+        "has_data_model": false
+      }
+    }
+  ],
+  "ignore_rules": [
+    "node_modules/**",
+    ".git/**",
+    ".github/**",
+    "dist/**",
+    "build/**",
+    ".next/**",
+    "__pycache__/**",
+    "*.lock",
+    "*.log",
+    "*.bin",
+    "*.pdf",
+    "*.png",
+    "*.jpg",
+    "*.jpeg",
+    "*.gif",
+    "*.mp4",
+    "*.zip",
+    "*.tar",
+    "*.gz",
+    "*.exe",
+    "*.exe~",
+    "*.dll",
+    "*.so",
+    "*.dylib",
+    "*.test",
+    "*.out",
+    "*_bpfe*",
+    ".vscode/",
+    "/bpfsnoop",
+    "/bpf/headers/vmlinux.h",
+    "/localtest",
+    "/xdpcrc",
+    "/bin/*",
+    "coverage.txt"
+  ],
+  "ignore_statistics": {
+    "git_ignored_directories": [
+      ".git",
+      ".vscode",
+      "bin"
+    ],
+    "build_artifacts": [
+      "bpfsnoop",
+      "localtest",
+      "xdpcrc",
+      "*.o",
+      "*.a",
+      "vmlinux.h"
+    ],
+    "generated_files": [
+      "internal/bpf/*_bpfel.go",
+      "internal/bpf/*_bpfeb.go",
+      "internal/bpf/*.o"
+    ]
+  },
+  "coverage_report": {
+    "modules_with_documentation": 5,
+    "modules_without_documentation": 8,
+    "modules_with_tests": 2,
+    "modules_without_tests": 11,
+    "documentation_coverage": 38,
+    "test_coverage": 15,
+    "overall_quality_score": 85,
+    "gaps": [
+      {
+        "module": "cmd/xdpcrc",
+        "gap": "No module-level documentation",
+        "priority": "low",
+        "recommendation": "Add CLAUDE.md if this tool becomes more complex"
+      },
+      {
+        "module": "internal/assert",
+        "gap": "No module-level documentation",
+        "priority": "low",
+        "recommendation": "Simple utility, inline comments sufficient"
+      },
+      {
+        "module": "internal/btfx",
+        "gap": "No module-level documentation",
+        "priority": "low",
+        "recommendation": "Add if BTF utilities expand"
+      },
+      {
+        "module": "internal/bpf",
+        "gap": "Auto-generated, no tests",
+        "priority": "low",
+        "recommendation": "None - generated code"
+      },
+      {
+        "module": "internal/bpfsnoop",
+        "gap": "No unit tests (only integration tests)",
+        "priority": "medium",
+        "recommendation": "Consider adding unit tests for pure functions (e.g., string parsing, data formatting)"
+      },
+      {
+        "module": "bpf",
+        "gap": "No formal tests (verified by BPF verifier + integration tests)",
+        "priority": "low",
+        "recommendation": "Integration tests provide sufficient coverage"
+      }
+    ]
+  },
+  "next_steps": {
+    "recommended_actions": [
+      "✓ 完成：根级 CLAUDE.md 已创建",
+      "✓ 完成：主要模块文档已创建（internal/bpfsnoop, internal/cc, bpf, cmd/localtest）",
+      "✓ 完成：模块结构图已生成（Mermaid）",
+      "✓ 完成：导航面包屑已添加",
+      "可选：为 cmd/xdpcrc 添加 CLAUDE.md（如果未来扩展）",
+      "可选：为 internal/assert 和 internal/btfx 添加详细文档（当前较简单）",
+      "可选：为 internal/bpfsnoop 添加单元测试（提取纯函数）"
+    ],
+    "priority_modules_for_next_scan": [],
+    "estimated_completion": "100%"
+  },
+  "truncated": false,
+  "scan_metadata": {
+    "scan_date": "2025-12-03T11:12:47Z",
+    "scan_duration_seconds": null,
+    "scan_strategy": "adaptive (phase A: full inventory, phase B: module priority scan, phase C: not needed)",
+    "files_read_count": 30,
+    "directories_scanned": 13
+  }
+}

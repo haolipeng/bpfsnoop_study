@@ -13,6 +13,37 @@
 
 Please check [bpfsnoop.com](https://bpfsnoop.com) for more details.
 
+### 📚 文档导航
+
+| 文档 | 说明 | 适合人群 |
+|-----|------|---------|
+| **[🚀 快速入门](docs/QUICKSTART.md)** | 5 分钟上手指南，10 个最常用命令 | 新手用户 |
+| **[📖 完整教程](docs/TUTORIAL.md)** | 全面的使用手册，包含详细示例和最佳实践 | 所有用户 |
+| **[⚡ 命令速查表](docs/CHEATSHEET.md)** | 常用命令和选项快速参考 | 所有用户 |
+| **[🔧 构建指南](docs/how_to_build.md)** | 编译和构建说明 | 开发者 |
+
+## Quick Start
+
+```bash
+# Build
+git submodule update --init --force --recursive
+make
+
+# Trace a kernel function
+sudo ./bpfsnoop -k tcp_v4_connect
+
+# Show function call graph
+sudo ./bpfsnoop -k tcp_v4_connect -g
+
+# Filter by PID
+sudo ./bpfsnoop -k tcp_v4_connect --filter-pid 1234
+
+# Trace ICMP packets
+sudo ./bpfsnoop -k icmp_rcv --filter-pkt 'icmp' --output-pkt
+```
+
+See [Quick Start Guide](docs/QUICKSTART.md) for more examples.
+
 ## Acknowledgments
 
 - [cilium/ebpf](https://github.com/cilium/ebpf) for interacting with bpf subsystem.
