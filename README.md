@@ -18,8 +18,11 @@ Please check [bpfsnoop.com](https://bpfsnoop.com) for more details.
 | 文档 | 说明 | 适合人群 |
 |-----|------|---------|
 | **[🚀 快速入门](docs/QUICKSTART.md)** | 5 分钟上手指南，10 个最常用命令 | 新手用户 |
+| **[🎯 实战入门](docs/PRACTICAL_GUIDE.md)** | **NEW!** 2-4 小时场景化教程，8 个真实调试案例 | 新手 & 进阶用户 ⭐ |
 | **[📖 完整教程](docs/TUTORIAL.md)** | 全面的使用手册，包含详细示例和最佳实践 | 所有用户 |
 | **[⚡ 命令速查表](docs/CHEATSHEET.md)** | 常用命令和选项快速参考 | 所有用户 |
+| **[🎓 深度学习](LEARNING_GUIDE.md)** | 理论学习路径，深入理解 eBPF 原理 | 开发者 |
+| **[🧪 动手实验](EXPERIMENTS.md)** | 8 个完整实验，巩固学习成果 | 学习者 |
 | **[🔧 构建指南](docs/how_to_build.md)** | 编译和构建说明 | 开发者 |
 
 ## Quick Start
